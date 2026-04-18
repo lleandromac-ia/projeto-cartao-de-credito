@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard • Cartão de Crédito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="Menu lateral">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div class="brand__text">
+            <div class="brand__name">Donezo</div>
+            <div class="brand__sub">Credit Dashboard</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav__item nav__item--active" href="#">
+            <span class="nav__dot" aria-hidden="true"></span>
+            Dashboard
+          </a>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Lançamentos</a>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Categorias</a>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Relatórios</a>
+          <div class="nav__sep"></div>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Configurações</a>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Ajuda</a>
+          <a class="nav__item" href="#"><span class="nav__dot" aria-hidden="true"></span> Sair</a>
+        </nav>
+
+        <div class="sidebarCard">
+          <div class="sidebarCard__title">Download nosso App</div>
+          <div class="sidebarCard__desc">Acompanhe sua fatura em qualquer lugar.</div>
+          <button class="btn btn--ghost btn--full" type="button">Baixar</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="search">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" class="search__input" placeholder="Buscar transação…" />
+          </div>
+
+          <div class="topbar__actions">
+            <button id="btnClear" class="btn btn--ghost" type="button" title="Limpar filtros">
+              Limpar filtros
+            </button>
+            <button class="btn btn--primary" type="button">+ Novo lançamento</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero__left">
+            <h1 class="hero__title">Dashboard</h1>
+            <p class="hero__subtitle">
+              Visão geral da sua fatura, categorias e evolução de gastos. Clique nos gráficos para filtrar como no
+              Power BI.
+            </p>
+          </div>
+
+          <div class="chips" aria-label="Filtros ativos">
+            <div class="chip chip--hint" id="chipHint">Dica: clique nas barras para filtrar categorias</div>
+            <div class="chip chip--active is-hidden" id="chipCategory" role="button" tabindex="0"></div>
+            <div class="chip chip--active is-hidden" id="chipSearch" role="button" tabindex="0"></div>
+          </div>
+        </section>
+
+        <section class="kpis" aria-label="Indicadores">
+          <article class="card kpi kpi--accent">
+            <div class="kpi__head">
+              <div class="kpi__label">Total da fatura</div>
+              <div class="kpi__badge">Mês atual</div>
+            </div>
+            <div class="kpi__value" id="kpiTotal">R$ 0,00</div>
+            <div class="kpi__meta">
+              <span class="dot dot--up" aria-hidden="true"></span>
+              <span id="kpiTotalHint">—</span>
+            </div>
+          </article>
+
+          <article class="card kpi">
+            <div class="kpi__head">
+              <div class="kpi__label">Qtd. de lançamentos</div>
+              <div class="kpi__icon" aria-hidden="true">↗</div>
+            </div>
+            <div class="kpi__value" id="kpiCount">0</div>
+            <div class="kpi__meta subtle" id="kpiCountHint">—</div>
+          </article>
+
+          <article class="card kpi">
+            <div class="kpi__head">
+              <div class="kpi__label">Ticket médio</div>
+              <div class="kpi__icon" aria-hidden="true">↗</div>
+            </div>
+            <div class="kpi__value" id="kpiAvg">R$ 0,00</div>
+            <div class="kpi__meta subtle" id="kpiAvgHint">—</div>
+          </article>
+        </section>
+
+        <section class="grid" aria-label="Gráficos e transações">
+          <article class="card panel panel--bar">
+            <header class="panel__head">
+              <div>
+                <h2 class="panel__title">Categorias (barras horizontais)</h2>
+                <p class="panel__sub">Clique em uma categoria para filtrar transações.</p>
+              </div>
+              <div class="panel__right">
+                <span class="pill" id="pillBar">Sem filtro</span>
+              </div>
+            </header>
+            <div class="panel__body">
+              <canvas id="barChart" height="190" aria-label="Gráfico de categorias"></canvas>
+            </div>
+          </article>
+
+          <article class="card panel panel--line">
+            <header class="panel__head">
+              <div>
+                <h2 class="panel__title">Evolução (linha)</h2>
+                <p class="panel__sub">Gastos por dia. Filtra junto com a categoria selecionada.</p>
+              </div>
+              <div class="panel__right">
+                <span class="pill" id="pillLine">Últimos 30 dias</span>
+              </div>
+            </header>
+            <div class="panel__body">
+              <canvas id="lineChart" height="190" aria-label="Gráfico de evolução"></canvas>
+            </div>
+          </article>
+
+          <article class="card panel panel--table">
+            <header class="panel__head panel__head--table">
+              <div>
+                <h2 class="panel__title">Transações</h2>
+                <p class="panel__sub" id="tableSub">20 linhas mockadas</p>
+              </div>
+              <div class="panel__right">
+                <div class="miniFilters">
+                  <button class="miniBtn" id="sortDate" type="button" data-sort="date">Ordenar: Data</button>
+                  <button class="miniBtn" id="sortValue" type="button" data-sort="value">Ordenar: Valor</button>
+                </div>
+              </div>
+            </header>
+            <div class="tableWrap" id="tableWrap">
+              <table class="table" aria-label="Tabela de transações">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th class="ta-r">Valor</th>
+                    <th>Descrição</th>
+                    <th>Categoria</th>
+                  </tr>
+                </thead>
+                <tbody id="txBody"></tbody>
+              </table>
+              <div class="empty is-hidden" id="emptyState">
+                <div class="empty__title">Nada por aqui</div>
+                <div class="empty__desc">Ajuste os filtros para ver transações.</div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
