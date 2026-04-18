@@ -1,0 +1,88 @@
+id,data,valor,descricao,categoria,cartao,comprador
+t001,01/10/2025,"408,18",NIKE STORE,Vestuário,principal,Ana Costa
+t002,01/10/2025,"160,78",SEPHORA,Beleza,adicional,Pedro Lima
+t003,01/10/2025,"176,20",HAVAIANAS,Vestuário,principal,Marina Souza
+t004,02/10/2025,"649,07",BOOKING.COM,Viagens,adicional,Ana Costa
+t005,02/10/2025,"197,87",SUSHI KAI,Alimentação,principal,Pedro Lima
+t006,03/10/2025,"357,42",OUTBACK,Alimentação,adicional,Marina Souza
+t007,03/10/2025,"477,77",CARREFOUR,Supermercado,principal,Ana Costa
+t008,03/10/2025,"94,91",RAPPI *PEDIDO,Alimentação,adicional,Pedro Lima
+t009,03/10/2025,"237,12",OUTBACK STEAKHOUSE,Alimentação,principal,Marina Souza
+t010,04/10/2025,"667,91",LEROY MERLIN,Casa e Reforma,adicional,Ana Costa
+t011,04/10/2025,"261,46",SERRALHERIA PROGRESSO,Casa e Reforma,principal,Pedro Lima
+t012,04/10/2025,"170,27",PICPAY *TRANSFERENCIA,Transferências,adicional,Marina Souza
+t013,04/10/2025,"1112,96",TOK STOK,Móveis e Decoração,principal,Ana Costa
+t014,04/10/2025,"35,78",CLUB BENFEITORIA,Assinaturas,adicional,Pedro Lima
+t015,05/10/2025,"64,04",APPLE.COM/BILL,Assinaturas,principal,Marina Souza
+t016,05/10/2025,"368,88",OUTBACK,Alimentação,adicional,Ana Costa
+t017,05/10/2025,"298,14",C&A MODAS,Vestuário,principal,Pedro Lima
+t018,05/10/2025,"105,19",PICPAY *TRANSFERENCIA,Transferências,adicional,Marina Souza
+t019,05/10/2025,"448,14",OBRAMAX,Casa e Reforma,principal,Ana Costa
+t020,05/10/2025,"36,88",CLUB BENFEITORIA,Assinaturas,adicional,Pedro Lima
+t021,05/10/2025,"219,22",NATURA,Beleza,principal,Marina Souza
+t022,06/10/2025,"47,65",GIRAFFAS,Alimentação,adicional,Ana Costa
+t023,07/10/2025,"523,47",ZARA BRASIL,Vestuário,principal,Pedro Lima
+t024,07/10/2025,"701,55",OTICA CAROL,Saúde,adicional,Marina Souza
+t025,07/10/2025,"33,90",DISNEY PLUS,Assinaturas,principal,Ana Costa
+t026,07/10/2025,"190,42",SERRALHERIA PROGRESSO,Casa e Reforma,adicional,Pedro Lima
+t027,08/10/2025,"2370,15",DECOLAR.COM,Viagens,principal,Marina Souza
+t028,08/10/2025,"111,38",DROGARIA SAO PAULO,Farmácia,adicional,Ana Costa
+t029,08/10/2025,"1587,85",AIRBNB * RESERVA,Viagens,principal,Pedro Lima
+t030,08/10/2025,"150,02",SHOPEE *COMPRA,Compras Online,adicional,Marina Souza
+t031,08/10/2025,"267,53",BOTICARIO,Beleza,principal,Ana Costa
+t032,08/10/2025,"343,14",ASSAI ATACADISTA,Supermercado,adicional,Pedro Lima
+t033,08/10/2025,"31,74",IFOOD *RESTAURANTE,Alimentação,principal,Marina Souza
+t034,08/10/2025,"410,70",ENEL PAGAMENTO,Contas e Utilidades,adicional,Ana Costa
+t035,09/10/2025,"43,66",99 POP *VIAGEM,Transporte,principal,Pedro Lima
+t036,10/10/2025,"320,70",PICPAY *TRANSFERENCIA,Transferências,adicional,Marina Souza
+t037,10/10/2025,"91,38",ACOUGUE BOI BRANCO,Supermercado,principal,Ana Costa
+t038,11/10/2025,"17,32",APPLE.COM/BILL,Assinaturas,adicional,Pedro Lima
+t039,12/10/2025,"46,09",SUBWAY,Alimentação,principal,Marina Souza
+t040,13/10/2025,"543,72",NIKE STORE,Vestuário,adicional,Ana Costa
+t041,13/10/2025,"189,93",PETZ,Pet,principal,Pedro Lima
+t042,13/10/2025,"19,90",KINDLE UNLIMITED,Assinaturas,adicional,Marina Souza
+t043,14/10/2025,"99,24",POSTO IPIRANGA,Combustível,principal,Ana Costa
+t044,14/10/2025,"93,11",LIVRARIA CULTURA,Livros,adicional,Pedro Lima
+t045,14/10/2025,"80,03",DOMINOS PIZZA,Alimentação,principal,Marina Souza
+t046,14/10/2025,"24,69",STARBUCKS,Alimentação,adicional,Ana Costa
+t047,15/10/2025,"81,41",SARAIVA MEGASTORE,Livros,principal,Pedro Lima
+t048,15/10/2025,"93,91",MADERO,Alimentação,adicional,Marina Souza
+t049,16/10/2025,"140,35",HORTIFRUTI NATURAL,Supermercado,principal,Ana Costa
+t050,17/10/2025,"118,05",VIVO *MENSALIDADE,Contas e Utilidades,adicional,Pedro Lima
+t051,18/10/2025,"145,85",HAVAIANAS,Vestuário,principal,Marina Souza
+t052,18/10/2025,"46,78",UBER *TRIP,Transporte,adicional,Ana Costa
+t053,18/10/2025,"170,63",MADERO,Alimentação,principal,Pedro Lima
+t054,18/10/2025,"65,20",DROGASIL,Farmácia,adicional,Marina Souza
+t055,19/10/2025,"475,62",BOOKING.COM,Viagens,principal,Ana Costa
+t056,19/10/2025,"69,52",SALON LINE,Beleza,adicional,Pedro Lima
+t057,20/10/2025,"153,96",HAVAIANAS,Vestuário,principal,Marina Souza
+t058,20/10/2025,"1109,62",AIRBNB * RESERVA,Viagens,adicional,Ana Costa
+t059,21/10/2025,"24,90",GOOGLE *YOUTUBE,Assinaturas,principal,Pedro Lima
+t060,21/10/2025,"443,03",OTICA CAROL,Saúde,adicional,Marina Souza
+t061,21/10/2025,"109,06",DROGASIL,Farmácia,principal,Ana Costa
+t062,21/10/2025,"40,00",TIM *RECARGA,Contas e Utilidades,adicional,Pedro Lima
+t063,21/10/2025,"20,62",PEDAGIO CCR,Transporte,principal,Marina Souza
+t064,21/10/2025,"295,35",OBRAMAX,Casa e Reforma,adicional,Ana Costa
+t065,21/10/2025,"115,43",EXTRA SUPERMERCADO,Supermercado,principal,Pedro Lima
+t066,21/10/2025,"33,90",DISNEY PLUS,Assinaturas,adicional,Marina Souza
+t067,22/10/2025,"59,43",GIRAFFAS,Alimentação,principal,Ana Costa
+t068,22/10/2025,"45,57",RAPPI *PEDIDO,Alimentação,adicional,Pedro Lima
+t069,23/10/2025,"150,24",ASSAI ATACADISTA,Supermercado,principal,Marina Souza
+t070,23/10/2025,"19,07",CABIFY,Transporte,adicional,Ana Costa
+t071,23/10/2025,"55,66",BURGER KING,Alimentação,principal,Pedro Lima
+t072,24/10/2025,"67,54",TIM *RECARGA,Contas e Utilidades,adicional,Marina Souza
+t073,24/10/2025,"380,15",CARREFOUR,Supermercado,principal,Ana Costa
+t074,25/10/2025,"115,47",EXTRA SUPERMERCADO,Supermercado,adicional,Pedro Lima
+t075,25/10/2025,"34,39",CABIFY,Transporte,principal,Marina Souza
+t076,25/10/2025,"91,15",PANVEL FARMACIAS,Farmácia,adicional,Ana Costa
+t077,25/10/2025,"264,97",SERRALHERIA PROGRESSO,Casa e Reforma,principal,Pedro Lima
+t078,26/10/2025,"29,79",APPLE.COM/BILL,Assinaturas,adicional,Marina Souza
+t079,27/10/2025,"303,80",TOK STOK,Móveis e Decoração,principal,Ana Costa
+t080,27/10/2025,"590,58",GOL LINHAS AEREAS,Viagens,adicional,Pedro Lima
+t081,28/10/2025,"97,09",IFOOD *RESTAURANTE,Alimentação,principal,Marina Souza
+t082,28/10/2025,"772,41",TOK STOK,Móveis e Decoração,adicional,Ana Costa
+t083,28/10/2025,"791,06",ZARA BRASIL,Vestuário,principal,Pedro Lima
+t084,28/10/2025,"527,93",PONTOFRIO.COM,Compras Online,adicional,Marina Souza
+t085,29/10/2025,"186,94",OTICA CAROL,Saúde,principal,Ana Costa
+t086,29/10/2025,"356,49",POSTO IPIRANGA,Combustível,adicional,Pedro Lima
+t087,30/10/2025,"55,49",PETZ,Pet,principal,Marina Souza

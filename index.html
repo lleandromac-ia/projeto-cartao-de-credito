@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   </head>
-  <body>
+  <body data-theme="light">
     <div class="app">
       <aside class="sidebar" aria-label="Menu lateral">
         <div class="brand">
@@ -53,10 +53,37 @@
           </div>
 
           <div class="topbar__actions">
+            <div class="themeToggle" role="group" aria-label="Tema da interface">
+              <button
+                id="themeLight"
+                class="themeToggle__btn themeToggle__btn--active"
+                type="button"
+                title="Modo claro"
+                aria-pressed="true"
+              >
+                <svg class="themeToggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM3.515 4.929l1.414 1.414-2.12 2.121-1.415-1.414 2.121-2.121ZM19.192 19.192l1.414 1.414-2.12 2.121-1.415-1.414 2.121-2.121ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.929 3.515l2.121 2.121-1.414 1.414-2.121-2.12 1.414-1.415Zm14.263 14.263 2.121 2.121-1.414 1.414-2.121-2.12 1.414-1.415Z"
+                  />
+                </svg>
+              </button>
+              <button id="themeDark" class="themeToggle__btn" type="button" title="Modo escuro" aria-pressed="false">
+                <svg class="themeToggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <button id="btnReloadFile" class="btn btn--ghost" type="button" title="Ignora cópia local e lê de novo o fatura_categorizada.csv">
+              Recarregar CSV
+            </button>
             <button id="btnClear" class="btn btn--ghost" type="button" title="Limpar filtros">
               Limpar filtros
             </button>
-            <button class="btn btn--primary" type="button">+ Novo lançamento</button>
+            <button id="btnNewTx" class="btn btn--primary" type="button">+ Novo lançamento</button>
           </div>
         </header>
 
@@ -108,6 +135,8 @@
           </article>
         </section>
 
+        <div class="cardSplit" id="cardSplit" aria-label="Totais por cartão"></div>
+
         <section class="grid" aria-label="Gráficos e transações">
           <article class="card panel panel--bar">
             <header class="panel__head">
@@ -143,7 +172,7 @@
             <header class="panel__head panel__head--table">
               <div>
                 <h2 class="panel__title">Transações</h2>
-                <p class="panel__sub" id="tableSub">20 linhas mockadas</p>
+                <p class="panel__sub" id="tableSub">Carregando fatura…</p>
               </div>
               <div class="panel__right">
                 <div class="miniFilters">
@@ -160,6 +189,8 @@
                     <th class="ta-r">Valor</th>
                     <th>Descrição</th>
                     <th>Categoria</th>
+                    <th>Cartão</th>
+                    <th>Comprador</th>
                   </tr>
                 </thead>
                 <tbody id="txBody"></tbody>
@@ -175,6 +206,60 @@
     </div>
 
     <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal is-hidden" id="modalNewTx" role="dialog" aria-modal="true" aria-labelledby="modalNewTxTitle">
+      <div class="modal__backdrop" id="modalNewTxBackdrop" tabindex="-1"></div>
+      <div class="modal__panel">
+        <header class="modal__head">
+          <h2 id="modalNewTxTitle" class="modal__title">Novo lançamento</h2>
+          <button type="button" class="modal__close" id="modalNewTxClose" aria-label="Fechar">×</button>
+        </header>
+        <form id="formNewTx" class="modal__form">
+          <label class="field">
+            <span class="field__label">Data</span>
+            <input class="field__input" name="date" type="date" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Valor (R$)</span>
+            <input class="field__input" name="value" type="number" min="0" step="0.01" placeholder="0,00" required />
+          </label>
+          <label class="field field--full">
+            <span class="field__label">Descrição</span>
+            <input class="field__input" name="description" type="text" maxlength="200" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Categoria</span>
+            <input class="field__input" name="category" type="text" list="categoryList" required />
+            <datalist id="categoryList"></datalist>
+          </label>
+          <label class="field">
+            <span class="field__label">Cartão</span>
+            <select class="field__input" name="card" required>
+              <option value="principal">Principal (titular)</option>
+              <option value="adicional">Adicional</option>
+            </select>
+          </label>
+          <label class="field field--full">
+            <span class="field__label">Quem fez a compra</span>
+            <input class="field__input" name="purchaser" type="text" maxlength="120" required />
+          </label>
+          <label class="field field--full field--check">
+            <input class="field__check" name="alsoSave" type="checkbox" />
+            <span class="field__checkLabel">Também salvar no disco via diálogo (Chrome / Edge)</span>
+          </label>
+          <p class="modal__note" id="modalNewTxNote">
+            Navegadores não gravam automaticamente em arquivos da pasta do projeto. Ao salvar, o arquivo
+            <strong>fatura_categorizada.csv</strong> será baixado (ou gravado no arquivo que você escolher no Chrome)
+            para você substituir o original na pasta.
+          </p>
+          <footer class="modal__actions">
+            <button type="button" class="btn btn--ghost" id="modalNewTxCancel">Cancelar</button>
+            <button type="submit" class="btn btn--primary">Adicionar e exportar CSV</button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
     <script src="./script.js"></script>
   </body>
 </html>
